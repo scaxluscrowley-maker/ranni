@@ -1,0 +1,313 @@
+<!--
+
+Já que você chegou até aqui,
+poderia me ajudar com minha situação?...
+
+Aquilo que você procura está na parede da minha casa...
+Saberás qual é quando vires o desenho de minha face...
+
+Dito isto ...
+Um poema para você ...
+
+
+Caminhar é esquecer... Voar é lembrar...
+O solo esconde o que o alto revela...
+
+Os homens erguem monumentos acreditando tocar os deuses,
+mas mal sabem que estão apenas desenhando números
+no chão para o diabo ler...
+
+O círculo é a prisão do zero...
+A reta é a liberdade da contagem...
+
+Não busque nomes... Busque interrupções...
+Onde a linha quebra, o valor nasce...
+Onde ela gira suave, o valor morre...
+
+Doze chaves de concreto...
+Para uma fechadura que não existe no mapa visível...
+
+O que você segura na mão é luz...
+O que você busca é sombra...
+
+A matemática é absoluta...
+Mas a direção é traidora...
+O norte te expulsa... O leste te engana...
+
+O lugar só existe...
+quando o positivo é negado...
+
+-->
+
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio - Nível 7</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&display=swap');
+
+        body {
+            background-color: #f0f4f8;
+            color: #334155;
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-image: 
+                linear-gradient(#e2e8f0 1px, transparent 1px),
+                linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .level-tag {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: #2563eb;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
+            z-index: 100;
+        }
+
+        h1 {
+            color: #1e293b;
+            text-align: center;
+            font-weight: 300;
+            font-size: 20px;
+            max-width: 800px;
+            margin-top: 60px;
+            margin-bottom: 40px;
+            padding: 20px;
+            line-height: 1.6;
+            border-left: 5px solid #2563eb;
+            background: rgba(255,255,255,0.8);
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            width: 95%;
+            max-width: 1100px;
+            margin-bottom: 40px;
+        }
+
+        .target-box {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .target-box:hover {
+            border-color: #2563eb;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px rgba(37, 99, 235, 0.1);
+        }
+
+        .label {
+            font-size: 10px;
+            color: #64748b;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .coord-btn {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #2563eb;
+            padding: 8px;
+            font-size: 11px;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            transition: all 0.2s;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .coord-btn:hover {
+            background: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+        }
+
+        .coord-btn:active {
+            transform: scale(0.98);
+        }
+
+        .result-display {
+            background: #1e293b;
+            padding: 20px 40px;
+            border-radius: 8px;
+            color: #cbd5e1;
+            font-family: 'Courier Prime', monospace;
+            font-size: 24px;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            text-align: center;
+            border: 1px solid #475569;
+        }
+
+        .blink {
+            animation: blinker 1.5s linear infinite;
+            color: #2563eb;
+        }
+
+        @keyframes blinker {
+            50% { opacity: 0.3; }
+        }
+
+        #toast {
+            visibility: hidden;
+            min-width: 120px;
+            background-color: #1e293b;
+            color: #fff;
+            text-align: center;
+            border-radius: 50px;
+            padding: 12px 24px;
+            position: fixed;
+            z-index: 1;
+            bottom: 30px;
+            font-size: 13px;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+
+        @media (max-width: 800px) {
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            h1 {
+                font-size: 16px;
+                margin-top: 80px;
+            }
+            .result-display {
+                font-size: 18px;
+                padding: 15px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="level-tag">Nível - 7</div>
+
+
+    <div class="grid-container">
+        
+        <div class="target-box">
+            <span class="label">Local 01</span>
+            <button class="coord-btn" onclick="copy('37.3346, -122.0089')">37.3346, -122.0089</button>
+        </div>
+
+        <div class="target-box">
+            <span class="label">Local 02</span>
+            <button class="coord-btn" onclick="copy('41.0844, 16.2707')">41.0844, 16.2707</button>
+        </div>
+
+        <div class="target-box">
+            <span class="label">Local 03</span>
+            <button class="coord-btn" onclick="copy('45.5141, -73.5315')">45.5141, -73.5315</button>
+        </div>
+
+        <div class="target-box">
+            <span class="label">Local 04</span>
+            <button class="coord-btn" onclick="copy('38.8719, -77.0563')">38.8719, -77.0563</button>
+        </div>
+
+        <div class="target-box">
+            <span class="label">Local 05</span>
+            <button class="coord-btn" onclick="copy('29.9792, 31.1342')">29.9792, 31.1342</button>
+        </div>
+
+        <div class="target-box">
+            <span class="label">Local 06</span>
+            <button class="coord-btn" onclick="copy('48.8610, 2.3358')">48.8610, 2.3358</button>
+        </div>
+
+        <div class="target-box">
+            <span class="label">Local 07</span>
+            <button class="coord-btn" onclick="copy('40.7411, -73.9897')">40.7411, -73.9897</button>
+        </div>
+
+        <div class="target-box">
+            <span class="label">Local 08</span>
+            <button class="coord-btn" onclick="copy('21.4225, 39.8262')">21.4225, 39.8262</button>
+        </div>
+
+        <div class="target-box">
+            <span class="label">Local 09</span>
+            <button class="coord-btn" onclick="copy('45.9048, 13.3106')">45.9048, 13.3106</button>
+        </div>
+
+        <div class="target-box">
+            <span class="label">Local 10</span>
+            <button class="coord-btn" onclick="copy('51.9202, 4.4905')">51.9202, 4.4905</button>
+        </div>
+
+        <div class="target-box">
+            <span class="label">Local 11</span>
+            <button class="coord-btn" onclick="copy('24.6285, -82.8732')">24.6285, -82.8732</button>
+        </div>
+
+        <div class="target-box">
+            <span class="label">Local 12</span>
+            <button class="coord-btn" onclick="copy('51.5033, -0.1195')">51.5033, -0.1195</button>
+        </div>
+
+    </div>
+
+
+
+    <script>
+        function copy(text) {
+            navigator.clipboard.writeText(text);
+            var x = document.getElementById("toast");
+            x.className = "show";
+            setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
+        }
+    </script>
+</body>
+</html>
